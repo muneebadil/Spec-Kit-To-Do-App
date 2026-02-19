@@ -1,55 +1,51 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT:
+Version change: N/A -> 1.0.0
+Modified principles: N/A (new constitution)
+Added sections: All sections (new constitution)
+Removed sections: N/A
+Templates requiring updates: ⚠ pending - .specify/templates/plan-template.md, .specify/templates/spec-template.md, .specify/templates/tasks-template.md
+Follow-up TODOs: None
+-->
+# Todo CLI Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. In-Memory Architecture
+All data remains in memory during application execution; no persistent storage mechanisms (databases, files, etc.) are used. Data persistence ends when the application terminates. This ensures simplicity and speed for temporary task management.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. CLI-First Interface
+Application functionality is exposed exclusively through command-line interface; follows standard text I/O protocols: arguments and stdin as input, stdout for output, stderr for errors. Supports both human-readable and structured (JSON) output formats.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First Development (NON-NEGOTIABLE)
+All functionality must be developed using TDD methodology: tests written first, user-approved test cases, tests initially fail, then implementation follows. Red-Green-Refactor cycle strictly enforced for all features and bug fixes.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Modular Architecture
+Codebase organized in distinct layers: data model handles task representation, manager handles business logic, CLI layer handles user interaction. Each module has clear interfaces and minimal coupling to ensure maintainability and testability.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Minimalist Design
+Functionality limited to essential task management operations only: add, delete, update, view, and mark complete/incomplete. No unnecessary features or complexity beyond core todo functionality. Follow YAGNI (You Aren't Gonna Need It) principles.
 
-### [PRINCIPLE_6_NAME]
+### VI. Python 3.13+ Standards
+Code must utilize Python 3.13+ features and syntax where beneficial; follows PEP8 style guidelines strictly; uses standard library only without external dependencies; leverages modern type hints and error handling patterns.
 
+## Development Constraints
 
-[PRINCIPLE__DESCRIPTION]
+### Technology Stack
+Python 3.13+ as the sole runtime environment; UV package manager for dependency management; standard library only (no third-party packages); in-memory data structures only (lists, dictionaries, classes).
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Functional Boundaries
+Core operations: add task with description, delete task by ID, update task details, view all tasks with status, mark tasks as complete/incomplete. No advanced features like due dates, priorities, categories, or sharing. No persistent storage beyond application lifetime.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Spec-Driven Process
+All implementation must follow Spec → Plan → Tasks → Implementation workflow; no manual coding outside this process; all changes must be generated via Claude Code or other Spec-Kit Plus tools; clean code principles and PEP8 compliance mandatory.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Quality Gates
+All code must pass static analysis and type checking; comprehensive unit tests for all modules; integration tests for CLI interactions; adherence to architectural constraints verified during reviews; no external frameworks or libraries beyond standard library.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All development activities must comply with this constitution; amendments require explicit documentation and approval process; all pull requests must verify constitutional compliance; version control follows semantic versioning for releases; this constitution supersedes any conflicting practices or guidelines.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-02-19 | **Last Amended**: 2026-02-19
